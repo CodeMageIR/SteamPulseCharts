@@ -6,7 +6,7 @@ export default class TelegramClient {
 	}
 
 	async send(message) {
-		const url = `https://api.telegram.org/bot${this.token}/sendMessage`;
+		const url = `https://api.telegram.org/bot${this.token}/sendRichMessage`;
 
 		const response = await fetch(url, {
 			method: "POST",
@@ -17,9 +17,10 @@ export default class TelegramClient {
 
 			body: JSON.stringify({
 				chat_id: this.chatId,
-				text: message.text,
-				entities: message.entities || [],
-				disable_web_page_preview: true,
+
+				rich_message: {
+					html: message.html,
+				},
 			}),
 		});
 

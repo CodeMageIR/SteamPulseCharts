@@ -9,6 +9,14 @@ import { REGIONS } from "./constants/Regions";
 
 export default {
 	async fetch(request, env) {
+		const url = new URL(request.url);
+		if (url.pathname !== "/") {
+			return new Response("Not Found", {
+				status: 404,
+			});
+		}
+
+		/*
 		const steam = new SteamApi();
 		const history = new History(env.HISTORY);
 		const telegram = new TelegramClient(env);
@@ -48,6 +56,21 @@ export default {
 		return Response.json({
 			success: true,
 			prices,
+		});*/
+
+		const telegram = new TelegramClient(env);
+		await telegram.send({
+			html: `
+<b>SteamPulse</b>
+
+سلام مهندس 😎
+
+این اولین تست Rich Message هست.
+`,
+		});
+
+		return Response.json({
+			success: true,
 		});
 	},
 };
