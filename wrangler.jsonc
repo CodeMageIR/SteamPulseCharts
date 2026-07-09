@@ -1,0 +1,14 @@
+{
+	"name": "steampulsechart",
+	"main": "src/index.js",
+	"compatibility_date": "2026-07-07",
+	"triggers": {
+		"crons": ["0 * * * *"],
+	},
+	"kv_namespaces": [
+		{
+			"binding": "HISTORY",
+			"id": "ffb170e99739454ebd2d0dd5a81c2202",
+		},
+	],
+}
