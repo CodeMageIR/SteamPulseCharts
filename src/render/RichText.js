@@ -1,87 +1,93 @@
 export default class RichText {
 	constructor() {
-		this._text = "";
-		this._entities = [];
-	}
-
-	get offset() {
-		return [...this._text].length;
+		this._html = "";
 	}
 
 	build() {
 		return {
-			text: this._text,
-			entities: this._entities,
+			html: this._html,
 		};
 	}
 
 	clear() {
-		this._text = "";
-		this._entities = [];
+		this._html = "";
 
 		return this;
 	}
 
+	escape(value = "") {
+		return String(value)
+			.replace(/&/g, "&amp;")
+			.replace(/</g, "&lt;")
+			.replace(/>/g, "&gt;");
+	}
+
 	text(value = "") {
-		this._text += String(value);
+		this._html += this.escape(value);
+
+		return this;
+	}
+
+	raw(value = "") {
+		return this.text(value);
+	}
+
+	html(value = "") {
+		this._html += String(value);
 
 		return this;
 	}
 
 	bold(value = "") {
-		return this._addEntity("bold", value);
-	}
+		this._html += `<b>${this.escape(value)}</b>`;
 
-	code(value = "") {
-		return this._addEntity("code", value);
+		return this;
 	}
 
 	italic(value = "") {
-		return this._addEntity("italic", value);
+		this._html += `<i>${this.escape(value)}</i>`;
+
+		return this;
 	}
 
 	underline(value = "") {
-		return this._addEntity("underline", value);
+		this._html += `<u>${this.escape(value)}</u>`;
+
+		return this;
 	}
+
 	strikethrough(value = "") {
-		return this._addEntity("strikethrough", value);
+		this._html += `<s>${this.escape(value)}</s>`;
+
+		return this;
 	}
+
 	spoiler(value = "") {
-		return this._addEntity("spoiler", value);
+		this._html += `<tg-spoiler>${this.escape(value)}</tg-spoiler>`;
+
+		return this;
+	}
+
+	code(value = "") {
+		this._html += `<code>${this.escape(value)}</code>`;
+
+		return this;
 	}
 
 	link(text = "", url = "") {
-		return this._addEntity("text_link", text, {
-			url,
-		});
-	}
-
-	_addEntity(type, value, extra = {}) {
-		value = String(value);
-
-		this._entities.push({
-			type,
-			offset: this.offset,
-			length: [...value].length,
-			...extra,
-		});
-
-		this._text += value;
+		this._html += `<a href="${this.escape(url)}">${this.escape(text)}</a>`;
 
 		return this;
 	}
+
 	newLine(count = 1) {
-		this._text += "\n".repeat(count);
+		this._html += "<br>".repeat(count);
 
 		return this;
 	}
+
 	space(count = 1) {
-		this._text += " ".repeat(count);
-
-		return this;
-	}
-	raw(text = "") {
-		this._text += String(text);
+		this._html += "&nbsp;".repeat(count);
 
 		return this;
 	}

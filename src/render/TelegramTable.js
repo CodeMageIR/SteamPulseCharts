@@ -1,9 +1,56 @@
-const table = new TelegramTable();
+export default class TelegramTable {
+	constructor() {
+		this._headers = [];
+		this._rows = [];
+	}
 
-table.headers(["ریجن", "قیمت", "تغییر"]);
+	headers(values = []) {
+		this._headers = values.map(String);
 
-table.row(["🇺🇸", "$2.49", "📈 +0.01"]);
+		return this;
+	}
 
-table.row(["🇷🇺", "185 ₽", "📉 -0.20"]);
+	row(values = []) {
+		this._rows.push(values.map(String));
 
-const blocks = table.build();
+		return this;
+	}
+
+	escape(value = "") {
+		return String(value)
+			.replace(/&/g, "&amp;")
+			.replace(/</g, "&lt;")
+			.replace(/>/g, "&gt;");
+	}
+
+	render() {
+		let html = `<table bordered striped>`;
+
+		if (this._headers.length) {
+			html += "<thead><tr>";
+
+			for (const cell of this._headers) {
+				html += `<th>${this.escape(cell)}</th>`;
+			}
+
+			html += "</tr></thead>";
+		}
+
+		html += "<tbody>";
+
+		for (const row of this._rows) {
+			html += "<tr>";
+
+			for (const cell of row) {
+				html += `<td>${this.escape(cell)}</td>`;
+			}
+
+			html += "</tr>";
+		}
+
+		html += "</tbody>";
+		html += "</table>";
+
+		return html;
+	}
+}

@@ -7,6 +7,8 @@ import SteamPulseRenderer from "./render/SteamPulseRenderer";
 
 import { REGIONS } from "./constants/Regions";
 
+import TelegramTable from "./render/TelegramTable.js";
+
 export default {
 	async fetch(request, env) {
 		const url = new URL(request.url);
@@ -16,57 +18,17 @@ export default {
 			});
 		}
 
-		/*
-		const steam = new SteamApi();
-		const history = new History(env.HISTORY);
 		const telegram = new TelegramClient(env);
+		const table = new TelegramTable();
 
-		const prices = [];
+		table.headers(["Name", "Price"]);
 
-		for (const region of REGIONS) {
-			const result = await steam.getPrice(region);
+		table.row(["Steam", "$2.49"]);
 
-			const old = await history.get(region.code);
+		table.row(["Epic", "$1.99"]);
 
-			let change = null;
-
-			if (old) {
-				change = Number(result.price - old.price);
-			}
-
-			prices.push({
-				...region,
-				price: result.price,
-				change,
-			});
-
-			await history.set(region.code, {
-				price: result.price,
-			});
-		}
-
-		const renderer = new SteamPulseRenderer();
-
-		const message = renderer.render({
-			prices,
-		});
-
-		await telegram.send(message);
-
-		return Response.json({
-			success: true,
-			prices,
-		});*/
-
-		const telegram = new TelegramClient(env);
 		await telegram.send({
-			html: `
-<b>SteamPulse</b>
-
-سلام مهندس 😎
-
-این اولین تست Rich Message هست.
-`,
+			html: table.render(),
 		});
 
 		return Response.json({
