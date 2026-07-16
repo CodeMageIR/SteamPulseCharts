@@ -1,42 +1,22 @@
 export default class History {
-	constructor(kv) {
-		this.kv = kv;
+	constructor(env) {
+		this.kv = env.HISTORY;
+		this.data = {};
 	}
 
-	async get(key) {
-		const data = await this.kv.get(`price:${key}`);
-
-		if (!data) {
-			return null;
-		}
-
-		return JSON.parse(data);
+	async load() {
+		this.data = (await this.kv.get("prices", "json")) ?? {};
 	}
 
-	async set(key, value) {
-		await this.kv.put(`price:${key}`, JSON.stringify(value));
+	get(key) {
+		return this.data[key] ?? null;
 	}
 
-	async remove(key) {
-		await this.kv.delete(`price:${key}`);
+	set(key, value) {
+		this.data[key] = value;
 	}
 
-	async compare(key, currentPrice) {
-		const old = await this.get(key);
-
-		let diff = null;
-
-		if (old) {
-			diff = currentPrice - old.price;
-		}
-
-		await this.set(key, {
-			price: currentPrice,
-		});
-
-		return {
-			old,
-			diff,
-		};
+	async save() {
+		await this.kv.put("prices", JSON.stringify(this.data));
 	}
 }

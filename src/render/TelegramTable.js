@@ -30,7 +30,7 @@ export default class TelegramTable {
 			html += "<thead><tr>";
 
 			for (const cell of this._headers) {
-				html += `<th>${this.escape(cell)}</th>`;
+				html += `<th align="left">${this.escape(cell)}</th>`;
 			}
 
 			html += "</tr></thead>";
@@ -42,7 +42,7 @@ export default class TelegramTable {
 			html += "<tr>";
 
 			for (const cell of row) {
-				html += `<td>${this.escape(cell)}</td>`;
+				html += `<td align="left">${this.escape(cell)}</td>`;
 			}
 
 			html += "</tr>";

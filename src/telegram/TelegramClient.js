@@ -17,9 +17,9 @@ export default class TelegramClient {
 
 			body: JSON.stringify({
 				chat_id: this.chatId,
-
 				rich_message: {
 					html: message.html,
+					//is_rtl: true,
 				},
 			}),
 		});

@@ -1,35 +1,3 @@
-const FixedBOX = {
-	TL: "┌",
-	TR: "┐",
-	BL: "└",
-	BR: "┘",
-	H: "─",
-	V: "│",
-	T: "┬",
-	B: "┴",
-	L: "├",
-	R: "┤",
-	C: "┼",
-};
-
-const BOX = {
-	TL: "╭",
-	TR: "╮",
-	BL: "╰",
-	BR: "╯",
-
-	H: "─",
-	V: "│",
-
-	T: "┬",
-	B: "┴",
-
-	L: "├",
-	R: "┤",
-
-	C: "┼",
-};
-
 export default class TableRenderer {
 	constructor() {
 		this._headers = [];
