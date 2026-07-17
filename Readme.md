@@ -17,13 +17,17 @@ The project retrieves live market prices from Steam, calculates taxes and net va
 
 ## Regions
 
-- 🇺🇸 United States
-- 🇺🇦 Ukraine
-- 🇷🇺 Russia
-- 🇮🇳 India
-- 🇧🇷 Brazil
-- 🇰🇿 Kazakhstan
-- 🇨🇳 China
+-  United States
+-  United Kingdom	
+-  Europe	
+-  Argentina	
+-  Turkiye	
+-  Ukraine	
+-  Russia	
+-  India	
+-  Kazakhstan	
+-  China	
+-  Japan	
 
 ## Tech Stack
 
