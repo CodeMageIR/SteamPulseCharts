@@ -24,7 +24,6 @@ The project retrieves live market prices from Steam, calculates taxes and net va
 - 🇧🇷 Brazil
 - 🇰🇿 Kazakhstan
 - 🇨🇳 China
-- 🇮🇷 Iran (Custom API)
 
 ## Tech Stack
 
@@ -34,19 +33,6 @@ The project retrieves live market prices from Steam, calculates taxes and net va
 - Steam Community Market API
 - JavaScript (ES Modules)
 
-## Project Structure
-
-```text
-src/
-├── api/
-├── constants/
-├── render/
-├── storage/
-├── telegram/
-├── utils/
-└── index.js
-```
-
 ## Status
 
-The project is actively maintained and continuously improved. Future updates will include richer Telegram formatting, additional analytics, and more market data.
+The project is actively maintained and continuously improved.
