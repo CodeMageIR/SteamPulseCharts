@@ -85,7 +85,6 @@ export default {
 		await run(env);
 
 		return Response.json({
-			merssage: "tesyt",
 			success: true,
 		});
 	},
