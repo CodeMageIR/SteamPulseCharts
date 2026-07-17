@@ -91,4 +91,10 @@ export default class RichText {
 
 		return this;
 	}
+
+	premiumEmoji(emoji, fallback = "⚜️") {
+		this._html += "<tg-emoji emoji-id='5801103041264358391'></tg-emoji>";
+
+		return this;
+	}
 }

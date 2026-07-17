@@ -3,6 +3,8 @@ import TelegramTable from "./TelegramTable";
 
 import { getDateTime } from "../utils/DateHelper";
 
+import { EMOJIS } from "../constants/Emoji.js";
+
 export default class SteamPulseRenderer {
 	constructor() {
 		this.builder = new RichText();
@@ -26,7 +28,7 @@ export default class SteamPulseRenderer {
 			.newLine()
 			.text("\u200F───────────────")
 			.newLine()
-			.text("🌐")
+			.text("🌐 ")
 			.link(
 				"صفحه کلید در مارکت استیم",
 				"https://steamcommunity.com/market/listings/440/Mann%20Co.%20Supply%20Crate%20Key",
@@ -43,6 +45,7 @@ export default class SteamPulseRenderer {
 			.newLine()
 			.text("───────────────")
 			.newLine()
+			//.premiumEmoji(EMOJIS.steampulse.logo)
 			.text("💎 SteamPulse Charts")
 			.newLine()
 			.text("Made With ❤️ by ")
@@ -59,7 +62,12 @@ export default class SteamPulseRenderer {
 		for (const region of prices) {
 			table.row([
 				`${region.flag} ${region.name}`,
-				region.price ? `${region.price.toFixed(2)} ${region.symbol}` : "—",
+				region.price
+					? `${new Intl.NumberFormat("en-US", {
+							minimumFractionDigits: 2,
+							maximumFractionDigits: 2,
+						}).format(region.price)} ${region.symbol}`
+					: "—",
 				region.net ? `${region.net.toFixed(2)} ${region.symbol}` : "—",
 				this.formatChange(region.change),
 			]);
@@ -71,14 +79,32 @@ export default class SteamPulseRenderer {
 	iran(iran, prices) {
 		const us = prices.find((region) => region.country === "US");
 
-		this.builder.bold("\u200F🇮🇷 ایران").newLine();
-
-		this.builder.text(`💰 قیمت: ${iran.price.toLocaleString("fa-IR")} تومان`);
-
-		this.builder.newLine();
-
 		if (iran.stock > 0) {
-			this.builder.text(`📦 موجودی: ${iran.stock.toLocaleString("fa-IR")} عدد`);
+			this.builder.bold("\u200F🇮🇷 ایران").newLine();
+
+			this.builder
+				.text("💰 قیمت: ")
+				.code(iran.price.toLocaleString("en-US"))
+				.text(" تومان");
+
+			this.builder.newLine();
+
+			//this.builder.text(`⏳ تغییر: ${this.formatChange(iran.change, 0)} تومان`);
+
+			this.builder.text(
+				`⏳ تغییر: ${new Intl.NumberFormat("en-US", {
+					maximumFractionDigits: 0,
+				}).format(iran.change)} تومان`,
+			);
+
+			this.builder.newLine();
+
+			this.builder
+				.text("📦 موجودی: ")
+				.code(iran.stock.toLocaleString("en-US"))
+				.text(" عدد")
+				.bold(" • ")
+				.link("خرید", "https://aresgame.ir/product/tf2-key/");
 
 			this.builder.newLine();
 		}
@@ -87,7 +113,7 @@ export default class SteamPulseRenderer {
 			const ratio = Math.floor(iran.price / us.net);
 
 			this.builder.text(
-				`🔰 نرخ هر دلار شارژ شده: ${ratio.toLocaleString("fa-IR")}`,
+				`🔰 نرخ هر دلار شارژ شده: ${ratio.toLocaleString("en-US")} تومان`,
 			);
 		}
 	}

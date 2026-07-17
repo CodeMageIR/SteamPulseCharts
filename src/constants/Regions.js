@@ -2,7 +2,7 @@ export const REGIONS = [
 	{
 		id: "us",
 		flag: "🇺🇸",
-		name: "United States",
+		name: "US",
 		country: "US",
 		currency: 1,
 		symbol: "$",
@@ -10,7 +10,7 @@ export const REGIONS = [
 	{
 		id: "uk",
 		flag: "🇬🇧",
-		name: "United Kingdom",
+		name: "UK",
 		country: "GB",
 		currency: 2,
 		symbol: "£",
@@ -18,7 +18,7 @@ export const REGIONS = [
 	{
 		id: "eu",
 		flag: "🇪🇺",
-		name: "Europe",
+		name: "EU",
 		country: "DE",
 		currency: 3,
 		symbol: "€",
@@ -26,7 +26,7 @@ export const REGIONS = [
 	{
 		id: "ar",
 		flag: "🇦🇷",
-		name: "Argentina",
+		name: "AR",
 		country: "US",
 		currency: 1,
 		symbol: "$",
@@ -34,7 +34,7 @@ export const REGIONS = [
 	{
 		id: "tr",
 		flag: "🇹🇷",
-		name: "Turkiye",
+		name: "TR",
 		country: "TR",
 		currency: 1,
 		symbol: "$",
@@ -43,7 +43,7 @@ export const REGIONS = [
 	{
 		id: "ua",
 		flag: "🇺🇦",
-		name: "Ukraine",
+		name: "UA",
 		country: "UA",
 		currency: 18,
 		symbol: "₴",
@@ -52,7 +52,7 @@ export const REGIONS = [
 	{
 		id: "ru",
 		flag: "🇷🇺",
-		name: "Russia",
+		name: "RU",
 		country: "RU",
 		currency: 5,
 		symbol: "₽",
@@ -61,7 +61,7 @@ export const REGIONS = [
 	{
 		id: "in",
 		flag: "🇮🇳",
-		name: "India",
+		name: "IN",
 		country: "IN",
 		currency: 24,
 		symbol: "₹",
@@ -70,7 +70,7 @@ export const REGIONS = [
 	{
 		id: "br",
 		flag: "🇧🇷",
-		name: "Brazil",
+		name: "BR",
 		country: "BR",
 		currency: 7,
 		symbol: "R$",
@@ -79,7 +79,7 @@ export const REGIONS = [
 	{
 		id: "kz",
 		flag: "🇰🇿",
-		name: "Khazakhstan",
+		name: "KZ",
 		country: "KZ",
 		currency: 37,
 		symbol: "₸",
@@ -88,7 +88,7 @@ export const REGIONS = [
 	{
 		id: "cn",
 		flag: "🇨🇳",
-		name: "China",
+		name: "CN",
 		country: "CN",
 		currency: 23,
 		symbol: "¥",
@@ -97,7 +97,7 @@ export const REGIONS = [
 	{
 		id: "jp",
 		flag: "🇯🇵",
-		name: "Japan",
+		name: "JP",
 		country: "JP",
 		currency: 8,
 		symbol: "¥",

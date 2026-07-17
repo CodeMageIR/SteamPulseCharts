@@ -1,11 +1,14 @@
 export default class TelegramClient {
 	constructor(env) {
 		this.token = env.TELEGRAM_BOT_TOKEN;
-		this.chatId2 = "-1003238553347";
-		this.chatId = "-1001582058194";
+		this.chatIdChannel = "-1003238553347";
+		this.chatIdTest = "-1001582058194";
+		this.chatIdPV = "298938095";
 	}
 
 	async send(message) {
+		console.log(message.html);
+
 		const url = `https://api.telegram.org/bot${this.token}/sendRichMessage`;
 
 		const response = await fetch(url, {
@@ -16,7 +19,7 @@ export default class TelegramClient {
 			},
 
 			body: JSON.stringify({
-				chat_id: this.chatId,
+				chat_id: this.chatIdChannel,
 				rich_message: {
 					html: message.html,
 					//is_rtl: true,
