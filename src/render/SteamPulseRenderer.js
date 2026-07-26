@@ -92,9 +92,7 @@ export default class SteamPulseRenderer {
 			//this.builder.text(`⏳ تغییر: ${this.formatChange(iran.change, 0)} تومان`);
 
 			this.builder.text(
-				`⏳ تغییر: ${new Intl.NumberFormat("en-US", {
-					maximumFractionDigits: 0,
-				}).format(iran.change)} تومان`,
+				`⏳ تغییر: ${this.formatChange(iran.change, 0, " تومان")}`,
 			);
 
 			this.builder.newLine();
@@ -138,19 +136,23 @@ export default class SteamPulseRenderer {
 		return this.builder.build();
 	}
 
-	formatChange(diff) {
+	formatChange(diff, digits = 2, suffix = "") {
 		if (diff === null || diff === undefined) {
-			return "—";
+			return "➖ بدون تغییر";
 		}
 
+		const value = new Intl.NumberFormat("en-US", {
+			maximumFractionDigits: digits,
+		}).format(Math.abs(diff));
+
 		if (diff > 0) {
-			return `📈 +${diff.toFixed(2)}`;
+			return `📈 +${value}${suffix}`;
 		}
 
 		if (diff < 0) {
-			return `📉 ${diff.toFixed(2)}`;
+			return `📉 ${value}${suffix}`;
 		}
 
-		return "➖";
+		return "➖ بدون تغییر";
 	}
 }

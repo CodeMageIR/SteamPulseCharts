@@ -82,10 +82,10 @@ export default {
 			});
 		}
 
-		await run(env);
+		//await run(env);
 
 		return Response.json({
-			success: true,
+			worker_alive: true,
 		});
 	},
 
