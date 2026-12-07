@@ -57,10 +57,15 @@ export default class SteamApi {
 			return null;
 		}
 
-		const price = this.parsePrice(json.lowest_price);
+		let price = this.parsePrice(json.lowest_price);
 
 		if (price === null) {
 			return null;
+		}
+
+		// Steam returns Russian RUB prices scaled by 100 in this response.
+		if (region.id === "ru") {
+			price /= 100;
 		}
 
 		return {
