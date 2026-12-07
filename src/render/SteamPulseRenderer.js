@@ -28,13 +28,14 @@ export default class SteamPulseRenderer {
 			.newLine()
 			.text("\u200F───────────────")
 			.newLine()
-			.text("🌐 ")
-			.link(
+			.text("\u200F🌐 ")
+			.buttonactive(
 				"صفحه کلید در مارکت استیم",
 				"https://steamcommunity.com/market/listings/440/Mann%20Co.%20Supply%20Crate%20Key",
 			)
-			.bold(" • ")
-			.link(
+			.text("  ")
+			//.bold(" • ")
+			.buttonactive(
 				"فروش تعداد عمده",
 				"https://steamcommunity.com/market/multisell?appid=440&contextid=2&items[]=Mann%20Co.%20Supply%20Crate%20Key",
 			);
@@ -49,9 +50,10 @@ export default class SteamPulseRenderer {
 			.text("💎 SteamPulse Charts")
 			.newLine()
 			.text("Made With ❤️ by ")
-			.link("AresGame.ir", "https://aresgame.ir/")
+			.link("SteamPulse Team", "https://t.me/SteamPulse");
+		/*.link("AresGame.ir", "https://aresgame.ir/")
 			.bold(" • ")
-			.link("Gaming-Club.ir", "https://gaming-club.ir/");
+			.link("Gaming-Club.ir", "https://gaming-club.ir/");*/
 	}
 
 	table(prices) {
@@ -91,28 +93,33 @@ export default class SteamPulseRenderer {
 
 			//this.builder.text(`⏳ تغییر: ${this.formatChange(iran.change, 0)} تومان`);
 
-			this.builder.text(
-				`⏳ تغییر: ${this.formatChange(iran.change, 0, " تومان")}`,
-			);
+			const changeText =
+				iran.change == "➖"
+					? "➖ بدون تغییر"
+					: this.formatChange(iran.change, 0, " تومان");
+
+			this.builder.text(`⏳ تغییر: ${changeText}`);
 
 			this.builder.newLine();
 
 			this.builder
 				.text("📦 موجودی: ")
 				.code(iran.stock.toLocaleString("en-US"))
-				.text(" عدد")
-				.bold(" • ")
-				.link("خرید", "https://aresgame.ir/product/tf2-key/");
+				.text(" عدد ")
+				//.bold(" • ")
+				//.link("خرید", "https://aresgame.ir/product/tf2-key/")
+				.buttonsuccess("خرید", "aresgame.ir/product/tf2-key")
+				.button();
 
 			this.builder.newLine();
-		}
 
-		if (us?.net) {
-			const ratio = Math.floor(iran.price / us.net);
+			if (us?.net) {
+				const ratio = Math.floor(iran.price / us.net);
 
-			this.builder.text(
-				`🔰 نرخ هر دلار شارژ شده: ${ratio.toLocaleString("en-US")} تومان`,
-			);
+				this.builder.text(
+					`🔰 نرخ هر دلار شارژ شده: ${ratio.toLocaleString("en-US")} تومان`,
+				);
+			}
 		}
 	}
 
@@ -138,7 +145,7 @@ export default class SteamPulseRenderer {
 
 	formatChange(diff, digits = 2, suffix = "") {
 		if (diff === null || diff === undefined) {
-			return "➖ بدون تغییر";
+			return "➖";
 		}
 
 		const value = new Intl.NumberFormat("en-US", {
@@ -150,9 +157,9 @@ export default class SteamPulseRenderer {
 		}
 
 		if (diff < 0) {
-			return `📉 ${value}${suffix}`;
+			return `📉 -${value}${suffix}`;
 		}
 
-		return "➖ بدون تغییر";
+		return "➖";
 	}
 }

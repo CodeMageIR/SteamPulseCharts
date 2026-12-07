@@ -91,10 +91,31 @@ export default class RichText {
 
 		return this;
 	}
+	hr(count = 1) {
+		this._html += "<hr/>".repeat(count);
+
+		return this;
+	}
 
 	premiumEmoji(emoji, fallback = "⚜️") {
 		this._html += "<tg-emoji emoji-id='5801103041264358391'></tg-emoji>";
 
+		return this;
+	}
+	buttonsuccess(text = "", url = "") {
+		this._html += `<tg-button style="success" url="${this.escape(url)}">${this.escape(text)}</tg-button>`;
+		return this;
+	}
+	buttondanger(text = "", url = "") {
+		this._html += `<tg-button style="danger" url="${this.escape(url)}">${this.escape(text)}</tg-button>`;
+		return this;
+	}
+	buttonactive(text = "", url = "") {
+		this._html += `<tg-button style="primary" url="${this.escape(url)}">${this.escape(text)}</tg-button>`;
+		return this;
+	}
+	button() {
+		this.html += `<tg-button style="success" url="https://t.me">url</tg-button>`;
 		return this;
 	}
 }

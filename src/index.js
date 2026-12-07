@@ -9,7 +9,7 @@ import SteamPulseRenderer from "./render/SteamPulseRenderer";
 
 import { REGIONS } from "./constants/Regions";
 
-async function run(env) {
+async function run(env, chatId = env.TG_CHAT) {
 	const telegram = new TelegramClient(env);
 
 	const steam = new SteamApi();
@@ -69,12 +69,34 @@ async function run(env) {
 
 	/* ---------------- Telegram ---------------- */
 
-	await telegram.send(message);
+	await telegram.send(message, chatId ?? telegram.chatIdChannel);
 }
 
 export default {
 	async fetch(request, env) {
 		const url = new URL(request.url);
+
+		if (url.pathname === "/test") {
+			const telegram = new TelegramClient(env);
+
+			await run(env, telegram.chatIdTest);
+
+			return Response.json({
+				success: true,
+				mode: "test",
+			});
+		}
+
+		if (url.pathname === "/pv") {
+			const telegram = new TelegramClient(env);
+
+			await run(env, telegram.chatIdPV);
+
+			return Response.json({
+				success: true,
+				mode: "test",
+			});
+		}
 
 		if (url.pathname !== "/") {
 			return new Response("Not Found", {
