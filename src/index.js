@@ -54,6 +54,18 @@ async function run(env, chatId = env.TG_CHAT) {
 		});
 	}
 
+	/* ---------------- Channel Guard ---------------- */
+
+	const targetChatId = chatId ?? telegram.chatIdChannel;
+	const hasAnyRegionalPrice = prices.some(
+		(region) => region.price !== null && region.price !== undefined,
+	);
+
+	if (!hasAnyRegionalPrice && targetChatId === telegram.chatIdChannel) {
+		await history.save();
+		return;
+	}
+
 	/* ---------------- Render ---------------- */
 
 	const renderer = new SteamPulseRenderer();
@@ -69,7 +81,7 @@ async function run(env, chatId = env.TG_CHAT) {
 
 	/* ---------------- Telegram ---------------- */
 
-	await telegram.send(message, chatId ?? telegram.chatIdChannel);
+	await telegram.send(message, targetChatId);
 }
 
 export default {
